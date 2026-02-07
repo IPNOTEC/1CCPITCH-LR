@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC Pitch Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --grey: #CCCCCC;
+            --light-grey: #333333;
+            --green: #00FF00;
+            --orange: #FF6900;
+            --primary-color: #FF6900; /* Default to Partner version (orange) */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #111;
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .version-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .version-btn {
+            background-color: #222;
+            color: var(--white);
+            border: 2px solid;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .version-btn.active {
+            background-color: var(--primary-color);
+            color: var(--black);
+        }
+        
+        #fundraiseBtn {
+            border-color: var(--green);
+        }
+        
+        #partnerBtn {
+            border-color: var(--orange);
+        }
+        
+        .frame-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 70vh;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 105, 0, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .fundraise-version .frame-container {
+            border-color: var(--green);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+        
+        .deck-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background-color: var(--black);
+            padding: 0;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            min-height: 100%;
+            padding: 70px 30px 100px;
+            background-color: var(--black);
+            position: relative;
+            border-bottom: 1px solid var(--grey);
+        }
+        
+        .fundraise-slide {
+            background-color: #1a1a1a;
+        }
+        
+        .ask-slide {
+            background-color: var(--light-grey);
+        }
+        
+        .slide-header {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .slide-footer {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            text-align: right;
+            font-size: 1rem;
+        }
+        
+        .footer-main {
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .footer-sub {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .footer-sub {
+            color: var(--green);
+        }
+        
+        .trident {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-left: 5px;
+            background-color: var(--primary-color);
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        
+        .fundraise-version .trident {
+            background-color: var(--green);
+        }
+        
+        .trident:before, .trident:after {
+            content: '';
+            position: absolute;
+            background-color: var(--primary-color);
+            transition: background-color 0.3s;
+        }
+        
+        .fundraise-version .trident:before,
+        .fundraise-version .trident:after {
+            background-color: var(--green);
+        }
+        
+        .trident:before {
+            width: 12px;
+            height: 2px;
+            top: 5px;
+            left: 0;
+        }
+        
+        .trident:after {
+            width: 2px;
+            height: 12px;
+            top: 0;
+            left: 5px;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version h2 {
+            color: var(--green);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--grey);
+        }
+        
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+            font-size: 1.1rem;
+        }
+        
+        li:before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version li:before {
+            color: var(--green);
+        }
+        
+        .currency {
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .currency {
+            color: var(--green);
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        #pdfBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--black);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+        
+        .fundraise-version #pdfBtn {
+            background-color: var(--green);
+        }
+        
+        #pdfBtn:hover {
+            background-color: var(--white);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+        
+        th, td {
+            border: 1px solid var(--grey);
+            padding: 10px;
+            text-align: left;
+            color: var(--white);
+        }
+        
+        th {
+            background-color: var(--light-grey);
+            color: var(--white);
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin: 20px auto;
+        }
+        
+        .role-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .role-card {
+            border-color: var(--green);
+        }
+        
+        .role-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-align: left;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .role-card h3 {
+            color: var(--green);
+        }
+        
+        .ask-box {
+            background-color: var(--black);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 100%;
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .ask-box {
+            border-color: var(--green);
+        }
+        
+        .ask-item {
+            margin-bottom: 20px;
+        }
+        
+        .ask-amount {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .ask-amount {
+            color: var(--green);
+        }
+        
+        .ask-description {
+            font-size: 1.1rem;
+            margin-top: 5px;
+            color: var(--white);
+        }
+        
+        .efficiency-table {
+            width: 100%;
+            margin: 30px 0;
+            border: 1px solid var(--primary-color);
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .efficiency-table {
+            border-color: var(--green);
+        }
+        
+        .efficiency-table th {
+            background-color: var(--primary-color);
+            color: var(--black);
+            transition: background-color 0.3s;
+        }
+        
+        .fundraise-version .efficiency-table th {
+            background-color: var(--green);
+        }
+        
+        .efficiency-table td {
+            text-align: center;
+        }
+        
+        .usd-value {
+            font-size: 0.9rem;
+            color: var(--grey);
+            font-weight: normal;
+            display: block;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .impact-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .impact-card {
+            border-color: var(--green);
+        }
+        
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .impact-number {
+            color: var(--green);
+        }
+        
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+        
+        .phase-container {
+            margin: 30px 0;
+        }
+        
+        .phase {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .phase {
+            border-left-color: var(--green);
+        }
+        
+        .phase h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .phase h4 {
+            color: var(--green);
+        }
+        
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .model-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+        
+        .fundraise-version .model-card {
+            border-color: var(--green);
+        }
+        
+        .model-arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 20px 0;
+            transition: color 0.3s;
+        }
+        
+        .fundraise-version .model-arrow {
+            color: var(--green);
+        }
+        
+        .fundraise-version {
+            --primary-color: #00FF00;
+        }
+        
+        .partner-version {
+            --primary-color: #FF6900;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            p, li {
+                font-size: 1rem;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+            
+            .slide {
+                padding: 60px 15px 80px;
+            }
+            
+            .ask-amount {
+                font-size: 1.5rem;
+            }
+            
+            .ask-description {
+                font-size: 1rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+            
+            #pdfBtn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .version-switcher {
+                top: 10px;
+                right: 10px;
+                flex-direction: column;
+            }
+            
+            .version-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="partner-version">
+    <div class="version-switcher">
+        <button id="fundraiseBtn" class="version-btn">FUNDRAISE VERSION</button>
+        <button id="partnerBtn" class="version-btn active">PARTNER VERSION</button>
+    </div>
+    
+    <div class="frame-container">
+        <div class="deck-container">
+            <!-- Fundraise Version Slides -->
+            <div class="slide fundraise-slide" id="fundraiseSlide1">
+                <h1>IPNOTEC 1CC</h1>
+                <h2>Premium Mobility. Zero Ownership. Full Accountability.</h2>
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 40px;">
+                    Bharath BholeY<br>
+                    President — IPNOTEC CLUB
+                </p>
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide2">
+                <h2>Why This Exists</h2>
+                <ul>
+                    <li>High-income professionals want luxury mobility without ownership risk</li>
+                    <li>Operational hassle and fragmented service plague the market</li>
+                    <li>The market lacks a trusted experience owner</li>
+                </ul>
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide3">
+                <h2>The Solution</h2>
+                <p style="text-align: center; font-size: 1.4rem; margin: 30px 0;">IPNOTEC is the experience architecture layer:</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-number">Designs</div>
+                        <div class="impact-label">Standards, rules, escalation</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">Owns</div>
+                        <div class="impact-label">Accountability</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">Partners</div>
+                        <div class="impact-label">Execute assets and operations</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 30px;">
+                    <span class="highlight">Asset-light. Brand-first. Trust-led.</span>
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide4">
+                <h2>Business Model (Clean & Transparent)</h2>
+                
+                <div class="model-grid">
+                    <div class="model-card">
+                        <h3>₹1.08 Cr</h3>
+                        <p>Refundable membership fee → IPNOTEC (held, not revenue)</p>
+                    </div>
+                    
+                    <div class="model-arrow">→</div>
+                    
+                    <div class="model-card">
+                        <h3>₹1 L/month</h3>
+                        <p>EMI → Fleet Partner (100%)</p>
+                    </div>
+                    
+                    <div class="model-arrow">→</div>
+                    
+                    <div class="model-card">
+                        <h3>₹10,000/month</h3>
+                        <p>Platform fee → IPNOTEC (only revenue)</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 20px;">
+                    <span class="highlight">No asset risk. No EMI dependency.</span>
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide5">
+                <h2>Why This Is Investable</h2>
+                <ul>
+                    <li>Predictable recurring revenue</li>
+                    <li>Zero inventory exposure</li>
+                    <li>Strong trust signal via refundable capital</li>
+                    <li>Clear legal separation of roles</li>
+                    <li>Scalable across cities and brands</li>
+                </ul>
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide6">
+                <h2>Founding Structure (People)</h2>
+                
+                <div class="role-card">
+                    <h3>Bharath BholeY</h3>
+                    <p><strong>President — IPNOTEC CLUB</strong></p>
+                    <p>Vision, Experience Architecture, Governance</p>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Fleet Partner</h3>
+                    <p><strong>Vice President — Fleet Operating Experience</strong></p>
+                    <p>Asset ownership, vehicle ops, service SLAs</p>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Treasurer (Trusted Accountant)</h3>
+                    <p><strong>Financial clarity, audits, capital discipline</strong></p>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide7">
+                <h2>MVP Execution Plan (18 Months)</h2>
+                
+                <div class="phase-container">
+                    <div class="phase">
+                        <h4>Phase 1 — Foundation (Months 0–3)</h4>
+                        <ul>
+                            <li>Sign agreements</li>
+                            <li>Onboard 1 fleet partner</li>
+                            <li>Deploy 3 new Land Rover vehicles</li>
+                            <li>Onboard 3 founding members</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4>Phase 2 — MVP Run (Months 4–9)</h4>
+                        <ul>
+                            <li>Operate live vehicles</li>
+                            <li>Test experience, ops, IT platform</li>
+                            <li>Validate legal & financial flows</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4>Phase 3 — City MVP Scale (Months 10–18)</h4>
+                        <ul>
+                            <li>Add 7 more vehicles</li>
+                            <li>Operate 10-car, 1-city MVP</li>
+                            <li>Harden platform for production</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide8">
+                <h2>MVP Outcome (Success Definition)</h2>
+                <p style="text-align: center; font-size: 1.4rem; margin: 20px 0;">By Month 18:</p>
+                
+                <ul>
+                    <li>Fully operational platform</li>
+                    <li>Proven with 10 vehicles</li>
+                    <li>Ready for 10,000 user base (waitlist + invites)</li>
+                    <li>Open invitations for 100 members</li>
+                    <li>Clear playbook for city expansion</li>
+                </ul>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide fundraise-slide" id="fundraiseSlide9">
+                <h2>Use of Capital (If Any)</h2>
+                <p style="text-align: center; font-size: 1.4rem; margin: 30px 0;">
+                    Capital is used only for:
+                </p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-number">Platform</div>
+                        <div class="impact-label">Development</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">Ops</div>
+                        <div class="impact-label">Team</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">Legal</div>
+                        <div class="impact-label">Compliance & Systems</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 30px;">
+                    <span class="highlight">Not for vehicle purchase.</span>
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide ask-slide" id="fundraiseSlide10">
+                <h2 style="color: var(--white);">Fundraise Ask</h2>
+                
+                <div class="ask-box">
+                    <div class="ask-item">
+                        <div class="ask-amount">Strategic Believers</div>
+                        <div class="ask-description">Not asset financiers</div>
+                    </div>
+                    
+                    <div class="ask-item">
+                        <div class="ask-amount">Capital Aligned</div>
+                        <div class="ask-description">To platform, governance, and brand</div>
+                    </div>
+                    
+                    <div class="ask-item">
+                        <div class="ask-amount">Long-Term Partners</div>
+                        <div class="ask-description">In building an experience company</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.5rem; color: var(--white); margin-top: 30px;">
+                    IPNOTEC is built to scale trust, not inventory.
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <!-- Partner Version Slides -->
+            <div class="slide" id="partnerSlide1" style="display: none;">
+                <h1>IPNOTEC 1CC — Partner Opportunity</h1>
+                <h2>Build the future of premium mobility together.</h2>
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide2" style="display: none;">
+                <h2>The Role of Partners</h2>
+                <p style="text-align: center; font-size: 1.4rem; margin: 30px 0;">
+                    IPNOTEC separates experience from execution.
+                </p>
+                
+                <div class="role-card">
+                    <h3>Partners focus on what they do best:</h3>
+                    <ul>
+                        <li>Fleet partner → vehicles & ops</li>
+                        <li>Treasurer → financial clarity & trust</li>
+                    </ul>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide3" style="display: none;">
+                <h2>Fleet Partner Opportunity</h2>
+                
+                <div class="role-card">
+                    <h3>Role:</h3>
+                    <p><strong>Vice President — Fleet Operating Experience</strong></p>
+                </div>
+                
+                <div class="model-grid">
+                    <div class="model-card">
+                        <h3>What You Bring:</h3>
+                        <ul>
+                            <li>3 brand-new Land Rover vehicles</li>
+                            <li>Ownership of assets</li>
+                            <li>Maintenance, insurance, ops</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>What You Get:</h3>
+                        <ul>
+                            <li>Guaranteed premium customers</li>
+                            <li>No marketing cost</li>
+                            <li>Clear SLAs & experience standards</li>
+                            <li>EMI upside beyond ₹1 L/month</li>
+                            <li>Long-term scalable partnership</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide4" style="display: none;">
+                <h2>Treasurer Opportunity</h2>
+                
+                <div class="role-card">
+                    <h3>Role:</h3>
+                    <p><strong>Treasurer — IPNOTEC CLUB</strong></p>
+                </div>
+                
+                <div class="model-grid">
+                    <div class="model-card">
+                        <h3>What You Bring:</h3>
+                        <ul>
+                            <li>Trusted accounting & audit discipline</li>
+                            <li>Transparency on refundable capital</li>
+                            <li>Compliance & reporting clarity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>What You Get:</h3>
+                        <ul>
+                            <li>Long-term governance role</li>
+                            <li>Brand association</li>
+                            <li>Clean, high-trust financial structure</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide5" style="display: none;">
+                <h2>Commercial Clarity (No Confusion)</h2>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-number">Membership Capital</div>
+                        <div class="impact-label">Sits with IPNOTEC (refundable)</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">EMI</div>
+                        <div class="impact-label">Flows directly to Fleet Partner</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">Platform Fee</div>
+                        <div class="impact-label">Flows to IPNOTEC</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 30px;">
+                    <span class="highlight">Clear contracts. No grey areas.</span>
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide6" style="display: none;">
+                <h2>MVP Plan (Partner View)</h2>
+                
+                <div class="phase-container">
+                    <div class="phase">
+                        <h4>Step 1</h4>
+                        <ul>
+                            <li>3 cars</li>
+                            <li>3 founding members</li>
+                            <li>Live operations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4>Step 2</h4>
+                        <ul>
+                            <li>Validate ops, experience, IT</li>
+                            <li>Fix gaps</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase">
+                        <h4>Step 3</h4>
+                        <ul>
+                            <li>Add 7 cars</li>
+                            <li>Run 10-vehicle city MVP</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide7" style="display: none;">
+                <h2>Why This Is Safe for Partners</h2>
+                <ul>
+                    <li>No asset pooling</li>
+                    <li>No revenue sharing confusion</li>
+                    <li>Exit clarity</li>
+                    <li>Brand protection</li>
+                    <li>IPNOTEC absorbs experience pressure</li>
+                </ul>
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide ask-slide" id="partnerSlide8" style="display: none;">
+                <h2 style="color: var(--white);">Partner Ask (Clear & Direct)</h2>
+                
+                <div class="ask-box">
+                    <div class="ask-item">
+                        <div class="ask-amount">ONE Fleet Partner</div>
+                        <div class="ask-description">
+                            • 3 new Land Rover vehicles<br>
+                            • Long-term mindset<br>
+                            • Operational excellence
+                        </div>
+                    </div>
+                    
+                    <div class="ask-item">
+                        <div class="ask-amount">ONE Trusted Accountant</div>
+                        <div class="ask-description">
+                            • Acts as Treasurer<br>
+                            • Ensures 100% transparency<br>
+                            • Builds institutional trust
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+            
+            <div class="slide" id="partnerSlide9" style="display: none;">
+                <h2>Final Conclusion</h2>
+                <p style="text-align: center; font-size: 1.6rem; margin: 40px 0;">
+                    Bharath BholeY<br>
+                    President — IPNOTEC CLUB
+                </p>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin: 30px 0;">
+                    IPNOTEC is not building a car business.<br>
+                    We are building a trusted experience platform.
+                </p>
+                
+                <p style="text-align: center; font-size: 1.4rem; margin: 30px 0;">
+                    18 months. One city. One standard.<br>
+                    Prove the model.<br>
+                    Then scale with confidence.
+                </p>
+                
+                <div class="slide-footer">
+                    <div class="footer-sub"><a href="https://linktr.ee/BharathBholeY" class="founder-link">Bharath BholeY</a> <span class="trident"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button id="pdfBtn">Download PDF</button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fundraiseBtn = document.getElementById('fundraiseBtn');
+            const partnerBtn = document.getElementById('partnerBtn');
+            const body = document.body;
+            const pdfBtn = document.getElementById('pdfBtn');
+            
+            // Show Fundraise version by default
+            showFundraiseVersion();
+            
+            fundraiseBtn.addEventListener('click', function() {
+                showFundraiseVersion();
+                fundraiseBtn.classList.add('active');
+                partnerBtn.classList.remove('active');
+            });
+            
+            partnerBtn.addEventListener('click', function() {
+                showPartnerVersion();
+                partnerBtn.classList.add('active');
+                fundraiseBtn.classList.remove('active');
+            });
+            
+            function showFundraiseVersion() {
+                body.classList.remove('partner-version');
+                body.classList.add('fundraise-version');
+                
+                // Hide all partner slides
+                for (let i = 1; i <= 9; i++) {
+                    const partnerSlide = document.getElementById(`partnerSlide${i}`);
+                    if (partnerSlide) partnerSlide.style.display = 'none';
+                }
+                
+                // Show all fundraise slides
+                for (let i = 1; i <= 10; i++) {
+                    const fundraiseSlide = document.getElementById(`fundraiseSlide${i}`);
+                    if (fundraiseSlide) fundraiseSlide.style.display = 'block';
+                }
+            }
+            
+            function showPartnerVersion() {
+                body.classList.remove('fundraise-version');
+                body.classList.add('partner-version');
+                
+                // Hide all fundraise slides
+                for (let i = 1; i <= 10; i++) {
+                    const fundraiseSlide = document.getElementById(`fundraiseSlide${i}`);
+                    if (fundraiseSlide) fundraiseSlide.style.display = 'none';
+                }
+                
+                // Show all partner slides
+                for (let i = 1; i <= 9; i++) {
+                    const partnerSlide = document.getElementById(`partnerSlide${i}`);
+                    if (partnerSlide) partnerSlide.style.display = 'block';
+                }
+            }
+            
+            // PDF Generation
+            pdfBtn.addEventListener('click', function() {
+                const element = document.createElement('div');
+                element.style.width = '100%';
+                element.style.padding = '20px';
+                element.style.backgroundColor = 'black';
+                
+                // Determine which version is active
+                const isFundraise = body.classList.contains('fundraise-version');
+                const slideCount = isFundraise ? 10 : 9;
+                const prefix = isFundraise ? 'fundraiseSlide' : 'partnerSlide';
+                
+                // Clone slides
+                for (let i = 1; i <= slideCount; i++) {
+                    const slideId = `${prefix}${i}`;
+                    const slide = document.getElementById(slideId);
+                    if (!slide) continue;
+                    
+                    const clone = slide.cloneNode(true);
+                    
+                    // Adjust styling for print
+                    clone.style.margin = '0';
+                    clone.style.padding = '80px 40px';
+                    clone.style.width = '100%';
+                    clone.style.minHeight = 'auto';
+                    clone.style.height = 'auto';
+                    clone.style.boxShadow = 'none';
+                    clone.style.pageBreakAfter = 'always';
+                    clone.style.position = 'relative';
+                    clone.style.backgroundColor = isFundraise ? '#1a1a1a' : 'black';
+                    clone.style.border = '1px solid #333';
+                    clone.style.display = 'block';
+                    
+                    if (clone.classList.contains('ask-slide')) {
+                        clone.style.backgroundColor = '#333333';
+                    }
+                    
+                    // Ensure correct colors for print
+                    const primaryColor = isFundraise ? '#00FF00' : '#FF6900';
+                    
+                    // Update colors in cloned elements
+                    const headers = clone.querySelectorAll('h2');
+                    headers.forEach(header => {
+                        header.style.color = primaryColor;
+                    });
+                    
+                    const accents = clone.querySelectorAll('.currency, .ask-amount, .impact-number, .role-card h3');
+                    accents.forEach(acc => {
+                        acc.style.color = primaryColor;
+                    });
+                    
+                    const borders = clone.querySelectorAll('.role-card, .ask-box, .impact-card, .model-card, .phase');
+                    borders.forEach(border => {
+                        border.style.borderColor = primaryColor;
+                    });
+                    
+                    const bullets = clone.querySelectorAll('li:before');
+                    // Note: We can't directly style pseudo-elements, so we'll handle this differently
+                    
+                    // Add footer for print
+                    const footer = document.createElement('div');
+                    footer.style.position = 'absolute';
+                    footer.style.bottom = '30px';
+                    footer.style.right = '30px';
+                    footer.style.textAlign = 'right';
+                    
+                    const footerSub = document.createElement('div');
+                    footerSub.style.color = primaryColor;
+                    footerSub.style.fontSize = '0.9rem';
+                    footerSub.innerHTML = `<a href="https://linktr.ee/BharathBholeY" style="color:${primaryColor};text-decoration:none;">Bharath BholeY</a> `;
+                    
+                    const trident = document.createElement('span');
+                    trident.style.display = 'inline-block';
+                    trident.style.width = '12px';
+                    trident.style.height = '12px';
+                    trident.style.marginLeft = '5px';
+                    trident.style.backgroundColor = primaryColor;
+                    trident.style.position = 'relative';
+                    
+                    const before = document.createElement('span');
+                    before.style.content = '';
+                    before.style.position = 'absolute';
+                    before.style.width = '12px';
+                    before.style.height = '2px';
+                    before.style.top = '5px';
+                    before.style.left = '0';
+                    before.style.backgroundColor = primaryColor;
+                    
+                    const after = document.createElement('span');
+                    after.style.content = '';
+                    after.style.position = 'absolute';
+                    after.style.width = '2px';
+                    after.style.height = '12px';
+                    after.style.top = '0';
+                    after.style.left = '5px';
+                    after.style.backgroundColor = primaryColor;
+                    
+                    trident.appendChild(before);
+                    trident.appendChild(after);
+                    footerSub.appendChild(trident);
+                    footer.appendChild(footerSub);
+                    clone.appendChild(footer);
+                    
+                    element.appendChild(clone);
+                }
+                
+                const opt = {
+                    margin: 10,
+                    filename: `IPNOTEC_${isFundraise ? 'Fundraise' : 'Partner'}_Deck.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { 
+                        scale: 2,
+                        logging: true,
+                        useCORS: true,
+                        backgroundColor: '#000000'
+                    },
+                    jsPDF: { 
+                        unit: 'mm', 
+                        format: 'a4', 
+                        orientation: 'portrait'
+                    },
+                    pagebreak: { 
+                        mode: ['avoid-all', 'css', 'legacy'] 
+                    }
+                };
+                
+                // Generate PDF
+                html2pdf().set(opt).from(element).save();
+            });
+        });
+    </script>
+</body>
+</html>
